@@ -24,7 +24,8 @@ public class UserController {
     @GetMapping("/getUserById")
     public RestBean<User>getUserById(HttpServletRequest request)
     {
-        User user=userService.getUserById((Integer) request.getAttribute("id"));
+        Integer userId=(Integer) request.getAttribute("id");
+        User user=userService.getUserById(userId);
         user.setPassword("*");
         return RestBean.success("cg",user);
     }

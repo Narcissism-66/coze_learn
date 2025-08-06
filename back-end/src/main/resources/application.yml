@@ -1,14 +1,15 @@
+server:
+  port: 8080
+
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/softwarecup
     username: root
     password: 19805601056Bkj@@
     driver-class-name: com.mysql.cj.jdbc.Driver
-  neo4j:
-    uri: bolt://localhost:7687
-    authentication:
-      username: neo4j
-      password: 19805601056Bkj@@
+  data:
+    redis:
+      url: redis://localhost:6379
 
 
   ai:
@@ -26,15 +27,11 @@ spring:
             initialize-schema: always
 
     vectorstore:
-      neo4j:
+      redis:
+        # 首次启动自动创建索引与 schema
         initialize-schema: true
-        database-name: neo4j
         index-name: custom-index
-        embedding-dimension: 1536
-        distance-type: cosine
-
-
-
+        prefix: kb
 
   web:
     resources:
@@ -44,6 +41,17 @@ spring:
 
 file:
   upload-dir: ./uploads # 上传目录路径
+
+coze:
+  api:
+    api-url: https://api.coze.cn/open_api/v2/chat
+    api-key: pat_VYYvFxak5sxRt1cFsj1b5crMtAiIbcJABEoX8sBaicd77r9ryLZFNRkD2xNnetyk
+    bot-id: 7534892865378631707
+    work-url: https://api.coze.com/v1/workflow/run
+    workflow-id: 7534936198591463439
+
+
+
 
 
 
